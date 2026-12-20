@@ -430,3 +430,4 @@ body.case ::selection{background:#111;color:#fff}
 .g-t:hover .g-r b{text-decoration-color:var(--blue)}
 .g-ab a{transition:color .25s}.g-ab a:hover{color:var(--blue)}
 .nb:hover .nb-t{text-decoration-color:var(--blue)}
+.g-v img.mst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
