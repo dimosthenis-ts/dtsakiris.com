@@ -16,23 +16,7 @@ if (!RM && window.Lenis) {
   });
 }
 
-// language: English or Greek, remembered
-const setLang = (l) => {
-  root.dataset.lang = l; root.lang = l;
-  try { localStorage.setItem('lang', l); } catch (e) {}
-  ScrollTrigger.refresh();
-  document.dispatchEvent(new CustomEvent('lang', { detail: l }));
-};
-root.lang = root.dataset.lang;
-document.querySelector('.lang')?.addEventListener('click', () => {
-  const next = root.dataset.lang === 'en' ? 'el' : 'en';
-  if (RM) return setLang(next);
-  const els = [...document.querySelectorAll('main h1, main h2, main h3, main p, .hd nav, .ft-row, .ft-k')].filter((e) => e.getBoundingClientRect().top < innerHeight && e.getBoundingClientRect().bottom > 0);
-  gsap.timeline()
-    .to(els, { yPercent: -8, autoAlpha: 0, duration: 0.28, ease: 'power2.in', stagger: 0.015 })
-    .add(() => setLang(next))
-    .fromTo(els, { yPercent: 8, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out', stagger: 0.02, clearProps: 'transform,opacity,visibility' });
-});
+// language: each language has its own URL (/ and /el/); the switch is a plain link
 
 // cursor: a disc that says "View" over work
 const cur = document.querySelector('.cur');
