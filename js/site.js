@@ -114,3 +114,15 @@ document.querySelectorAll('[data-loop]').forEach((el) => {
   }), { threshold: 0.15 });
   vs.forEach((v) => io.observe(v));
 })();
+
+// Posters of videos further down load only when they come near the screen (hidden mobile/desktop twins never load).
+(() => {
+  const vs = [...document.querySelectorAll('video[data-poster]')];
+  if (!vs.length) return;
+  const set = (v) => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); };
+  if (!('IntersectionObserver' in window)) { vs.forEach(set); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { set(e.target); io.unobserve(e.target); }
+  }), { rootMargin: '1200px 0px' });
+  vs.forEach((v) => io.observe(v));
+})();
