@@ -115,6 +115,15 @@ document.querySelectorAll('[data-loop]').forEach((el) => {
   vs.forEach((v) => io.observe(v));
 })();
 
+// Phones only: start downloading a video a little before it is reached. Desktop keeps the behaviour above.
+(() => {
+  if (RM || !matchMedia('(max-width:760px)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.preload = 'auto'; io.unobserve(e.target); }
+  }), { rootMargin: '75% 0px' });
+  document.querySelectorAll('video.mv[preload="none"]').forEach((v) => io.observe(v));
+})();
+
 // Posters of videos further down load only when they come near the screen (hidden mobile/desktop twins never load).
 (() => {
   const vs = [...document.querySelectorAll('video[data-poster]')];
